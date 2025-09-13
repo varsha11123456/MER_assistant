@@ -1,0 +1,133 @@
+🚀 Project: AI-Driven Doctor–Patient Consultation Tool
+🛠️ Technologies Used
+1. Backend
+
+Python + FastAPI
+
+Why: Super fast, beginner-friendly, async support for real-time apps.
+
+Role: Provides REST APIs + WebSocket endpoints for live transcription and question generation.
+
+Vosk ASR (Speech-to-Text)
+
+Why: Works offline, handles Indian accents, supports Hindi + English, low-latency.
+
+Role: Converts patient’s live speech into text in real-time.
+
+OpenAI GPT API
+
+Why: No need to train your own NLP model, GPT can dynamically generate context-aware questions.
+
+Role: Analyzes transcripts and generates reflexive medical questions.
+
+SQLite / JSON Storage
+
+Why: Lightweight, quick to set up (no heavy DB for hackathon).
+
+Role: Saves consultation transcripts, questions, and summaries.
+
+2. Frontend
+
+React (with Vite)
+
+Why: Modern, fast setup, easy integration with backend APIs.
+
+Role: Doctor-facing interface — shows live transcription, suggested questions, and history.
+
+Ant Design (UI Library)
+
+Why: Ready-made professional components (cards, tables, chat lists, buttons). Saves design time.
+
+Role: Makes the UI polished and enterprise-grade in hours instead of days.
+
+Axios
+
+Why: Simple, reliable HTTP client for React.
+
+Role: Used to send requests to FastAPI (e.g., /ask endpoint for next questions).
+
+WebSocket
+
+Why: Needed for real-time streaming between backend & frontend.
+
+Role: Sends transcription text live from backend → frontend without page refresh.
+
+3. Deployment & Tools
+
+Visual Studio Code
+
+Why: Single IDE for both frontend and backend.
+
+Uvicorn (ASGI Server)
+
+Why: Runs FastAPI backend efficiently.
+
+Node.js + npm
+
+Why: Runs React frontend, package management.
+
+GitHub (Optional)
+
+Why: For collaboration & version control.
+
+(Optional) ngrok
+
+Why: Share local running app with judges via a public URL.
+
+⚙️ How the System Works (Flow)
+
+Patient speaks → audio captured by frontend.
+
+WebSocket streaming → audio sent to backend.
+
+Vosk ASR → converts speech → text in real-time.
+
+Transcript sent to GPT → generates reflexive medical questions.
+
+Handles context (e.g., “I have diabetes” → “How long have you had diabetes?”).
+
+Supports multiple question types (Yes/No, open-ended, scale).
+
+Detects distress/confusion with sentiment.
+
+FastAPI backend → pushes transcript + suggested question back via WebSocket.
+
+React + Ant Design UI → doctor sees:
+
+📜 Live transcript
+
+🤔 Suggested follow-up question
+
+🗂️ Chat/interaction history
+
+(Optional) 📝 Auto-generated consultation summary
+
+🎯 Why This Tech Stack?
+
+Hackathon Friendly: Fast setup (Python + FastAPI + React + Ant Design).
+
+Low Latency: WebSocket + Vosk ensures real-time flow.
+
+AI-Powered: GPT generates smart, context-aware medical questions.
+
+Scalable: Can easily move from SQLite → PostgreSQL, from local → cloud.
+
+Doctor Experience: Clean, interactive, professional UI with minimal coding effort.
+
+✨ Extra Features (to impress judges)
+
+Consultation Summary Generator (GPT makes PDF summary of session).
+
+Context Retention (avoids repeating questions across sessions).
+
+Sentiment Detection (flags patient stress or confusion).
+
+Scalability (multi-doctor sessions possible with WebSocket rooms).
+
+⚡ With this story, judges will see:
+
+Innovation (AI-driven + real-time voice → question automation).
+
+Technical Excellence (React + FastAPI + WebSockets).
+
+Practical Value (doctors save time, better documentation, smarter interaction).
